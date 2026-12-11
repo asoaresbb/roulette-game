@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Roulette, a push-your-luck game for two</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="table">
+      <header class="intro">
+        <h1 class="title">Roulette</h1>
+        <p class="rules">Add what you spin. Land on 0 or 9 and you lose the round. Hold to bank it. First to 50 wins.</p>
+      </header>
+
+      <section class="player player--0 player--active" aria-labelledby="name--0">
+        <h2 class="name" id="name--0">Player 1</h2>
+        <p class="total"><span id="total--0">0</span><span class="target"> / 50</span></p>
+        <p class="round">This round <strong id="round--0">0</strong></p>
+      </section>
+
+      <div class="wheel-box">
+        <div class="pointer" aria-hidden="true"></div>
+        <svg class="wheel" viewBox="-110 -110 220 220" role="img" aria-label="Wheel with the numbers 0 to 9; 0 and 9 lose the round">
+          <g class="wheel-spin"></g>
+        </svg>
+      </div>
+
+      <section class="player player--1" aria-labelledby="name--1">
+        <h2 class="name" id="name--1">Player 2</h2>
+        <p class="total"><span id="total--1">0</span><span class="target"> / 50</span></p>
+        <p class="round">This round <strong id="round--1">0</strong></p>
+      </section>
+
+      <div class="controls">
+        <button type="button" class="btn btn--spin">Spin</button>
+        <button type="button" class="btn btn--hold">Hold</button>
+      </div>
+
+      <p class="message" aria-live="polite">Player 1 starts. Press Spin.</p>
+
+      <footer class="footer">
+        <p class="history">Last spins <span class="history-values"></span></p>
+        <button type="button" class="btn-new">New game</button>
+      </footer>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>

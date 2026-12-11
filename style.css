@@ -1,0 +1,319 @@
+/* A fairground wheel at night: a painted wooden wheel with brass pegs and a red pointer, on a
+   navy board. Bungee for numbers and names, like a hand-painted sign; Work Sans for the rest. */
+
+:root {
+  --night: #172033;
+  --board: #22304d;
+  --line: #34446a;
+  --cream: #f3e9d2;
+  --cream-dim: #c9c1ae;
+  --red: #d2402f;
+  --mustard: #e9b44c;
+  --ink: #2b2622;
+  --wood: #7a4a2b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+  background: radial-gradient(circle at 50% 30%, #23325a 0%, var(--night) 70%);
+  color: var(--cream);
+  font: 16px/1.5 'Work Sans', system-ui, sans-serif;
+}
+
+.table {
+  width: min(100%, 980px);
+  display: grid;
+  grid-template-columns: 1fr minmax(280px, 400px) 1fr;
+  grid-template-areas:
+    'intro intro intro'
+    'p0 wheel p1'
+    '. controls .'
+    '. message .'
+    'footer footer footer';
+  gap: 20px 32px;
+  align-items: center;
+}
+
+/* ---------- title ---------- */
+
+.intro {
+  grid-area: intro;
+  text-align: center;
+}
+.title {
+  margin: 0;
+  font: 400 clamp(40px, 7vw, 64px) / 1 'Bungee', system-ui, sans-serif;
+  color: var(--mustard);
+  text-shadow: 0 4px 0 var(--red);
+}
+.rules {
+  margin: 12px auto 0;
+  max-width: 46ch;
+  color: var(--cream-dim);
+}
+
+/* ---------- players ---------- */
+
+.player {
+  padding: 20px;
+  border: 2px solid var(--line);
+  border-radius: 18px;
+  background: var(--board);
+  text-align: center;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.player--0 {
+  grid-area: p0;
+}
+.player--1 {
+  grid-area: p1;
+}
+.player--active {
+  border-color: var(--mustard);
+  box-shadow: 0 0 0 4px rgba(233, 180, 76, 0.18);
+}
+.player--winner {
+  border-color: var(--mustard);
+  background: var(--mustard);
+  color: var(--ink);
+}
+.name {
+  margin: 0;
+  font: 400 20px/1.2 'Bungee', system-ui, sans-serif;
+}
+.total {
+  margin: 8px 0 4px;
+  font: 400 56px/1 'Bungee', system-ui, sans-serif;
+}
+.target {
+  font-size: 20px;
+  opacity: 0.6;
+}
+.round {
+  margin: 0;
+  color: var(--cream-dim);
+}
+.round strong {
+  color: var(--cream);
+  font-weight: 600;
+}
+.player--winner .round,
+.player--winner .round strong {
+  color: var(--ink);
+}
+
+/* ---------- the wheel ---------- */
+
+.wheel-box {
+  grid-area: wheel;
+  position: relative;
+  padding-top: 14px;
+}
+.wheel {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.45));
+}
+.wheel-spin {
+  transform-origin: 0 0;
+}
+.rim {
+  fill: var(--wood);
+  stroke: #5c3620;
+  stroke-width: 3;
+}
+.sector {
+  stroke: var(--wood);
+  stroke-width: 1.5;
+}
+.number {
+  font: 400 20px 'Bungee', system-ui, sans-serif;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.number--marked {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 2px;
+}
+.lose {
+  font: 600 8px 'Work Sans', system-ui, sans-serif;
+  fill: var(--red);
+  text-anchor: middle;
+  dominant-baseline: central;
+  letter-spacing: 0.04em;
+}
+.peg {
+  fill: var(--mustard);
+  stroke: #8a6420;
+  stroke-width: 0.8;
+}
+.hub {
+  fill: var(--cream);
+  stroke: var(--wood);
+  stroke-width: 5;
+}
+
+/* The pointer is a red flapper on top of the wheel. While the wheel turns it shakes, as if
+   clicking over the pegs. */
+.pointer {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 1;
+  width: 30px;
+  height: 44px;
+  margin-left: -15px;
+  background: var(--red);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: 50% 0;
+  filter: drop-shadow(0 2px 0 #7d2219);
+}
+.pointer--ticking {
+  animation: tick 0.09s ease-in-out infinite alternate;
+}
+@keyframes tick {
+  from { transform: rotate(-9deg); }
+  to { transform: rotate(6deg); }
+}
+
+/* ---------- buttons and messages ---------- */
+
+.controls {
+  grid-area: controls;
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+.btn {
+  min-width: 132px;
+  padding: 14px 28px;
+  border-radius: 999px;
+  font: 400 20px/1 'Bungee', system-ui, sans-serif;
+  cursor: pointer;
+  transition: transform 0.1s, opacity 0.2s;
+}
+.btn--spin {
+  border: 0;
+  background: var(--mustard);
+  color: var(--ink);
+  box-shadow: 0 5px 0 #a87a22;
+}
+.btn--hold {
+  border: 2px solid var(--cream);
+  background: transparent;
+  color: var(--cream);
+}
+.btn:active:not(:disabled) {
+  transform: translateY(3px);
+}
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.btn:focus-visible,
+.btn-new:focus-visible {
+  outline: 3px solid var(--cream);
+  outline-offset: 4px;
+}
+
+.message {
+  grid-area: message;
+  min-height: 3em;
+  margin: 0;
+  text-align: center;
+  font-weight: 600;
+}
+
+.footer {
+  grid-area: footer;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.history {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 0;
+  color: var(--cream-dim);
+}
+.history-values {
+  display: flex;
+  gap: 6px;
+}
+.chip {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--board);
+  border: 1px solid var(--line);
+  color: var(--cream);
+  font: 400 14px 'Bungee', system-ui, sans-serif;
+}
+.chip--lose {
+  background: var(--ink);
+  border-color: var(--red);
+  color: var(--red);
+}
+.btn-new {
+  padding: 8px 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--cream);
+  font: 600 15px 'Work Sans', system-ui, sans-serif;
+  cursor: pointer;
+}
+.btn-new:hover {
+  border-color: var(--cream-dim);
+}
+
+/* ---------- small screens: the wheel first, the two players side by side under it ---------- */
+
+@media (max-width: 720px) {
+  .table {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      'intro intro'
+      'wheel wheel'
+      'p0 p1'
+      'controls controls'
+      'message message'
+      'footer footer';
+    gap: 16px;
+  }
+  .wheel-box {
+    width: min(100%, 360px);
+    justify-self: center;
+  }
+  .player {
+    padding: 14px 10px;
+  }
+  .total {
+    font-size: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .player,
+  .btn {
+    transition: none;
+  }
+}
